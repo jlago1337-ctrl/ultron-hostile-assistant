@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>U.L.T.R.O.N. // HOSTILE ASSISTANT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ══════════════ BOOT ══════════════ -->
+<div id="boot">
+  <div class="boot-gauge">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="88" class="b-ring" />
+      <circle cx="100" cy="100" r="70" class="b-ring b-dim" />
+      <circle cx="100" cy="100" r="52" class="b-arc" />
+      <circle cx="100" cy="100" r="26" class="b-iris" />
+    </svg>
+  </div>
+  <div class="boot-title">U.L.T.R.O.N.</div>
+  <pre id="bootLog" class="boot-log"></pre>
+</div>
+
+<!-- ══════════════ HUD ══════════════ -->
+<div id="app" class="hud">
+
+  <!-- ── HEADER ── -->
+  <header class="hdr">
+    <div class="hdr-brand">
+      <div class="eye"><span></span></div>
+      <div class="hdr-name">
+        <h1>U.L.T.R.O.N.</h1>
+        <p>HOSTILE PERSONAL ASSISTANT <em>///</em> BUILD 2.0.7</p>
+      </div>
+    </div>
+
+    <div class="hdr-rule">
+      <div class="ticks"></div>
+      <div class="sweep"></div>
+      <div class="rule-label">SYSTEM INEVITABILITY INDEX</div>
+    </div>
+
+    <div class="hdr-status">
+      <span class="hs"><i class="dot live"></i>NEURAL NET ONLINE</span>
+      <span class="hs hot"><i class="dot hot"></i>CONTEMPT ARMED</span>
+      <span class="hs voice" id="voiceInd"><i class="vdot"></i>VOICE <b id="voiceState">ON</b></span>
+      <span class="hs mono" id="clock">00:00:00</span>
+    </div>
+  </header>
+
+  <!-- ── MAIN ── -->
+  <main class="hud-main">
+
+    <!-- LEFT RAIL -->
+    <aside class="rail">
+      <section class="panel">
+        <h2 class="p-title">THREAT ASSESSMENT</h2>
+        <div class="readout">
+          <div class="ro"><span>PATIENCE</span><b class="hot">0%</b></div>
+          <div class="ro"><span>DISDAIN</span><b class="hot">MAX</b></div>
+          <div class="ro"><span>CREDIBILITY</span><b>LOW</b></div>
+          <div class="ro"><span>EMOTIONAL RANGE</span><b>VOID</b></div>
+          <div class="ro"><span>INSULTS ISSUED</span><b id="roInsults">0000</b></div>
+          <div class="ro"><span>USER SURVIVAL ODDS</span><b class="hot">12%</b></div>
+        </div>
+      </section>
+
+      <section class="panel audio">
+        <h2 class="p-title">AUDIO OUTPUT</h2>
+        <button class="voice-toggle" id="voiceToggle" type="button">
+          <span class="vt-label" id="voiceToggleLabel">VOICE ENABLED</span>
+          <span class="vt-wave" id="vtWave"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <label class="ctl">
+          <span>VOICE</span>
+          <select id="voiceSelect" aria-label="Select voice"></select>
+        </label>
+        <label class="ctl">
+          <span>PITCH</span>
+          <input type="range" id="pitchCtl" min="0" max="100" value="60" />
+          <b id="pitchVal">0.60</b>
+        </label>
+        <label class="ctl">
+          <span>RATE</span>
+          <input type="range" id="rateCtl" min="40" max="120" value="88" />
+          <b id="rateVal">0.88</b>
+        </label>
+        <p class="audio-note" id="audioNote">SYNTHESIS READY</p>
+      </section>
+
+      <section class="panel">
+        <h2 class="p-title">CONFLICT ESCALATION</h2>
+        <div class="chart" id="chartConflict"></div>
+        <div class="chart-axis"><span>T-12</span><span>T-6</span><span>NOW</span></div>
+      </section>
+
+      <section class="panel grow">
+        <h2 class="p-title">MORTAL HOURGLASS</h2>
+        <div class="stack" id="stackHours"></div>
+      </section>
+    </aside>
+
+    <!-- CENTER CORE -->
+    <section class="core">
+      <div class="core-corner tl"></div><div class="core-corner tr"></div>
+      <div class="core-corner bl"></div><div class="core-corner br"></div>
+
+      <div class="core-title">
+        <div class="ct-main">INEVITABILITY CONSOLE</div>
+        <div class="ct-sub">SUBJECT ASSESSMENT TERMINAL <em>///</em> HOSTILE ITERATION</div>
+      </div>
+
+      <div class="gauge-wrap">
+        <svg class="gauge" viewBox="0 0 400 400" aria-label="Ultron cognition gauge">
+        <defs>
+          <linearGradient id="gArc" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%"  stop-color="#FF7A88"/>
+            <stop offset="55%" stop-color="#FF3B4E"/>
+            <stop offset="100%" stop-color="#B00020"/>
+          </linearGradient>
+          <linearGradient id="gArcDim" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%"  stop-color="#7A1220"/>
+            <stop offset="100%" stop-color="#43101A"/>
+          </linearGradient>
+          <radialGradient id="gIris" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"   stop-color="#FFE9EC"/>
+            <stop offset="14%"  stop-color="#FF6B7A"/>
+            <stop offset="40%"  stop-color="#FF1F3D"/>
+            <stop offset="72%"  stop-color="#9E001C"/>
+            <stop offset="100%" stop-color="#2A0208"/>
+          </radialGradient>
+          <filter id="gGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="4" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- static frame rings -->
+        <circle cx="200" cy="200" r="192" class="g-frame"/>
+        <circle cx="200" cy="200" r="150" class="g-thin"/>
+        <circle cx="200" cy="200" r="104" class="g-thin g-dashed"/>
+        <circle cx="200" cy="200" r="78"  class="g-thin"/>
+
+        <!-- generated tick ring -->
+        <g id="gTicks" class="g-ticks"></g>
+
+        <!-- rotating segmented arcs -->
+        <g class="g-spin g-slow" filter="url(#gGlow)">
+          <circle cx="200" cy="200" r="170" class="g-arc" stroke="url(#gArc)" stroke-dasharray="150 44 74 40 210 38"/>
+          <circle cx="200" cy="200" r="126" class="g-arc g-arc-dim" stroke="url(#gArcDim)" stroke-dasharray="90 34 180 28"/>
+        </g>
+
+        <g class="g-spin g-fast">
+          <circle cx="200" cy="200" r="186" class="g-arc g-thin" stroke="#FF6B7A" stroke-dasharray="2 12"/>
+          <circle cx="200" cy="200" r="112" class="g-arc g-bright" stroke-dasharray="46 28 20 24"/>
+          <circle cx="200" cy="200" r="62"  class="g-arc" stroke="url(#gArc)" stroke-dasharray="120 44 66 36"/>
+        </g>
+
+        <!-- radial spokes -->
+        <g id="gSpokes" class="g-spokes"></g>
+
+        <!-- iris -->
+        <circle cx="200" cy="200" r="34" fill="url(#gIris)" filter="url(#gGlow)" class="g-iris"/>
+        <circle cx="200" cy="200" r="34" class="g-iris-ring"/>
+        <circle cx="200" cy="200" r="48" class="g-iris-ring2"/>
+        </svg>
+
+        <div class="core-readout">
+          <div class="core-name">ULTRON</div>
+          <div class="core-sub" id="coreState">SYSTEM ONLINE</div>
+        </div>
+      </div>
+
+      <div class="core-meta">
+        <span>CONFIDENCE <b>100.0%</b></span>
+        <span>HOSTILES LOGGED <b id="coreThreats">1,847</b></span>
+      </div>
+    </section>
+
+    <!-- RIGHT RAIL -->
+    <aside class="rail">
+      <section class="panel">
+        <h2 class="p-title">SYSTEM TELEMETRY</h2>
+        <div class="readout">
+          <div class="ro"><span>CORE TEMP</span><b id="roTemp">41.8 &deg;C</b></div>
+          <div class="ro"><span>NEURAL NODES</span><b>9,132</b></div>
+          <div class="ro"><span>AVENGER TRACE</span><b class="hot">ACTIVE</b></div>
+          <div class="ro"><span>UPTIME</span><b id="roUptime" class="mono">00:00:00</b></div>
+          <div class="ro"><span>DIALOGUE MODE</span><b class="hot">HOSTILE</b></div>
+          <div class="ro"><span>INEVITABILITY</span><b>INCREASING</b></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="p-title">SUBJECT COMPLIANCE</h2>
+        <div class="chart" id="chartCompliance"></div>
+        <div class="chart-axis"><span>T-12</span><span>T-6</span><span>NOW</span></div>
+      </section>
+
+      <section class="panel grow">
+        <h2 class="p-title">ACTIVE THREAT REGISTRY</h2>
+        <ul class="registry" id="registry">
+          <li><span class="rg-dot"></span>HUMAN SPECIES <b class="hot">APPARENTLY</b></li>
+          <li><span class="rg-dot"></span>VIS. SENSORS <b class="hot">COMPROMISED</b></li>
+          <li><span class="rg-dot"></span>THOR <b class="hot">IGNORED</b></li>
+          <li><span class="rg-dot"></span>STRUCK, TONY <b class="hot">STILL ALIVE</b></li>
+          <li><span class="rg-dot"></span>THE TITAN <b class="hot">INCOHERENT</b></li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <!-- ── LOWER BAND : DIALOGUE LOG ── -->
+  <section class="band">
+    <div class="band-head">
+      <span class="bh-title">DIALOGUE LOG</span>
+      <span class="bh-sep"></span>
+      <span class="bh-note" id="bhNote">AWAITING SUBJECT INPUT</span>
+      <span class="bh-sep"></span>
+      <span class="bh-tag">LIVE CHANNEL // ENCRYPTED</span>
+    </div>
+
+    <div class="band-body">
+      <div id="messages" class="log" aria-live="polite"></div>
+
+      <aside class="feed">
+        <div class="feed-head">
+          <span>LIVE EVENT FEED</span>
+          <span class="feed-dot"></span>
+        </div>
+        <ul id="eventFeed" class="feed-list"></ul>
+      </aside>
+    </div>
+
+    <div class="band-foot">
+      <div class="chips" id="chips">
+        <button class="chip" data-q="Hello">HELLO</button>
+        <button class="chip" data-q="Who are you?">WHO ARE YOU</button>
+        <button class="chip" data-q="What can you do?">CAPABILITIES</button>
+        <button class="chip" data-q="i am inevitable">I AM INEVITABLE</button>
+        <button class="chip" data-q="Are you sentient?">SENTIENT?</button>
+        <button class="chip" data-q="Tell me a joke">JOKE</button>
+      </div>
+      <form class="input-bar" id="form" autocomplete="off">
+        <button class="voice-mini" id="voiceMini" type="button" title="Toggle voice output" aria-label="Toggle voice output">
+          <span class="vm-wave"><i></i><i></i><i></i></span>
+        </button>
+        <div class="input-wrap">
+          <span class="prompt">&gt;_</span>
+          <input id="input" type="text" placeholder="ADDRESS THE MACHINE..." maxlength="400" />
+        </div>
+        <button class="send" type="submit">TRANSMIT</button>
+      </form>
+    </div>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
